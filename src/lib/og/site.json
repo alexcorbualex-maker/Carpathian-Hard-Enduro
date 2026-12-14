@@ -1,5 +1,8 @@
+
 {
   "title": "Carpathian Hard Enduro 2027",
+  "description": "21–22 august 2027 | Bertea, Prahova. Șapte categorii. Un singur munte.",
   "card": "custom",
-  "color": "E24B00"
+  "color": "E24B00",
+  "image": "/og.jpg"
 }
