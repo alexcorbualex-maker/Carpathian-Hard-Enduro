@@ -4,7 +4,8 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Carpathian Hard Enduro 2027";
-
+const SITE_URL = "https://carpathian-hard-enduro-2027-bertea.vercel.app";
+const OG_IMAGE = `${SITE_URL}/og.jpg`;
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -17,6 +18,39 @@ export const Route = createRootRoute({
           "Carpathian Hard Enduro 2027 — 21–22 august 2027, Bertea, Prahova. Șapte categorii. Un singur munte.",
       },
       { name: "theme-color", content: "#0c0b0a" },
+      {
+  property: "og:type",
+  content: "website",
+},
+{
+  property: "og:title",
+  content: APP_NAME,
+},
+{
+  property: "og:description",
+  content:
+    "21–22 august 2027 | Bertea, Prahova. Șapte categorii. Un singur munte.",
+},
+{
+  property: "og:image",
+  content: OG_IMAGE,
+},
+{
+  property: "og:image:width",
+  content: "1200",
+},
+{
+  property: "og:image:height",
+  content: "630",
+},
+{
+  property: "og:url",
+  content: SITE_URL,
+},
+{
+  name: "twitter:card",
+  content: "summary_large_image",
+},
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
