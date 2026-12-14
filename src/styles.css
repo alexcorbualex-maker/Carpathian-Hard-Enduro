@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0c0b0a;
+  --color-surface: #161412;
+  --color-raised: #221e1b;
+  --color-line: #3a332c;
+  --color-fg: #f4f0e8;
+  --color-muted: #a89f94;
+  --color-primary: #e24b00;
+  --color-primary-deep: #b83800;
+  --color-ink: #1a0c04;
+  --color-sponsor-board: #ffffff;
+  --font-display: "Oswald", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-ink);
+  }
+}
+
+.glow {
+  box-shadow: 0 0 28px color-mix(in srgb, var(--color-primary) 32%, transparent);
+}
+
+.hero-shade {
+  background:
+    linear-gradient(
+      90deg,
+      var(--color-canvas) 0%,
+      color-mix(in srgb, var(--color-canvas) 86%, transparent) 46%,
+      color-mix(in srgb, var(--color-canvas) 28%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-canvas) 55%, transparent),
+      transparent 30%,
+      var(--color-canvas)
+    );
+}
+
+.sponsor-marquee {
+  --sponsor-item-width: 280px;
+  --sponsor-item-height: 220px;
+  --sponsor-item-gap: 2rem;
+  outline-offset: 0.5rem;
+  mask-image: linear-gradient(to right, transparent 0, black 7%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.sponsor-marquee--partners {
+  --sponsor-item-width: 280px;
+  --sponsor-item-height: 220px;
+  --sponsor-item-gap: 2rem;
+}
+
+.organizer-logo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.organizer-logo-card {
+  box-sizing: border-box;
+  display: flex;
+  height: 200px;
+  flex: 1 1 240px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.organizer-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.organizer-logo-card--placeholder p {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.sponsor-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sponsor-marquee-right 40s linear infinite;
+}
+
+.sponsor-marquee--partners .sponsor-marquee-track {
+  animation-duration: 35s;
+}
+
+.sponsor-marquee:hover .sponsor-marquee-track,
+.sponsor-marquee:focus-within .sponsor-marquee-track {
+  animation-play-state: paused;
+}
+
+.sponsor-marquee-group {
+  display: flex;
+  flex: 0 0 max-content;
+  align-items: center;
+  gap: var(--sponsor-item-gap);
+  padding-right: var(--sponsor-item-gap);
+}
+
+.sponsor-marquee-item {
+  display: flex;
+  width: var(--sponsor-item-width);
+  height: var(--sponsor-item-height);
+  flex: 0 0 var(--sponsor-item-width);
+  align-items: center;
+  justify-content: center;
+}
+
+.sponsor-marquee-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes sponsor-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.registration-form-embed {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  background: var(--color-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sponsor-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .sponsor-marquee-track {
+    animation: none;
+  }
+
+  .sponsor-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .pulse-dot {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 599px) {
+  .sponsor-marquee {
+    --sponsor-item-width: 220px;
+    --sponsor-item-height: 180px;
+    --sponsor-item-gap: 1rem;
+  }
+
+  .sponsor-marquee--partners {
+    --sponsor-item-width: 220px;
+    --sponsor-item-height: 180px;
+  }
+
+  .organizer-logo-card {
+    flex-basis: 100%;
+  }
+}
+
+@page {
+  margin: 16mm;
+}
+
+@media print {
+  body {
+    overflow: visible;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .regulations-page {
+    min-height: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .regulations-page .bg-canvas,
+  .regulations-page .bg-surface {
+    background: #fff !important;
+  }
+
+  .regulations-page .text-fg {
+    color: #111 !important;
+  }
+
+  .regulations-page .text-muted {
+    color: #444 !important;
+  }
+
+  .regulations-page .text-primary {
+    color: #9e3300 !important;
+  }
+
+  .regulations-page .border-line,
+  .regulations-page .border-primary {
+    border-color: #aaa !important;
+  }
+
+  .regulations-page section,
+  .regulations-page li {
+    break-inside: avoid;
+  }
+}
