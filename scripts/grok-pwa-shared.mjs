@@ -100,7 +100,10 @@ export function publicAppHost(hostHeader) {
     .toLowerCase();
   if (!host || !/^[a-z0-9.-]+$/.test(host) || !host.includes(".")) return "";
   if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) return "";
-  if (isVercelSystemHost(host)) return "";
+  if (
+  isVercelSystemHost(host) &&
+  host !== "carpathian-hard-enduro-2027-bertea.vercel.app"
+) return "";
   return host;
 }
 
